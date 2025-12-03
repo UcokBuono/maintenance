@@ -1,0 +1,487 @@
+* {margin:0; padding:0; box-sizing:border-box;}
+
+:root {
+    /* Dark mode colors */
+    --dark-bg: linear-gradient(135deg, #0d0d12 0%, #1a0b2e 50%, #0d1b2a 100%);
+    --dark-container: rgba(26, 26, 34, 0.95);
+    --dark-text: #eee;
+    --dark-text-secondary: #ccc;
+    --dark-accent: #9b5cff;
+    --dark-accent-light: #b88bff;
+    --dark-shadow: rgba(140, 80, 255, 0.25);
+    
+    /* Light mode colors */
+    --light-bg: linear-gradient(135deg, #7838a3 0%, #a9bedd 50%, #95a8ce 100%);
+    --light-container: rgba(255, 255, 255, 0.95);
+    --light-text: #333;
+    --light-text-secondary: #666;
+    --light-accent: #7c3aed;
+    --light-accent-light: #9d6bff;
+    --light-shadow: rgba(124, 58, 237, 0.15);
+    
+    /* Common colors */
+    --white: #ffffff;
+    --black: #000000;
+    --gray: #999;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+    padding: 60px; /* Jarak dari tepi layar */
+    overflow: hidden;
+}
+
+/* Background gradasi */
+body.dark-mode {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+body.light-mode {
+    background: var(--light-bg);
+    color: var(--light-text);
+}
+
+/* Theme toggle */
+.theme-toggle {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+}
+
+.theme-checkbox {
+    display: none;
+}
+
+.theme-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 60px;
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50px;
+    padding: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.theme-label:hover {
+    transform: scale(1.05);
+}
+
+.theme-label i {
+    font-size: 14px;
+    color: white;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.theme-label .fa-moon {
+    margin-left: 5px;
+}
+
+.theme-label .fa-sun {
+    margin-right: 5px;
+}
+
+.theme-ball {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background-color: white;
+    border-radius: 50%;
+    left: 4px;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.theme-checkbox:checked + .theme-label .theme-ball {
+    transform: translateX(30px);
+}
+
+.theme-checkbox:checked + .theme-label {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Container - disesuaikan untuk 1024x768 */
+.container {
+    text-align: center;
+    width: calc(100% - 70px);
+    height: calc(100vh - 50px);
+   padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.5s ease;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+}
+
+.dark-mode .container {
+    background: var(--dark-container);
+    border: 1px solid rgba(155, 92, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.light-mode .container {
+    background: var(--light-container);
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Logo */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+.logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.logo-img {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+    transition: all 0.5s ease;
+}
+
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.5s ease;
+    flex-shrink: 0;
+}
+
+.dark-mode .logo {
+    color: var(--dark-text);
+}
+
+.light-mode .logo {
+    color: var(--light-text);
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+    transition: all 0.5s ease;
+}
+
+.dark-mode .logo-icon {
+    color: var(--dark-accent);
+    text-shadow: 0 0 10px var(--dark-shadow);
+}
+
+.light-mode .logo-icon {
+    color: var(--light-accent);
+    text-shadow: 0 0 10px var(--light-shadow);
+}
+
+/* Heading */
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    transition: color 0.5s ease;
+    line-height: 1.3;
+    flex-shrink: 0;
+}
+
+.dark-mode h1 {
+    color: var(--dark-accent-light);
+    text-shadow: 0 2px 5px rgba(155, 92, 255, 0.3);
+}
+
+.light-mode h1 {
+    color: var(--light-accent);
+    text-shadow: 0 2px 5px rgba(124, 58, 237, 0.1);
+}
+
+/* Description */
+.description {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    padding: 0 20px;
+    transition: color 0.5s ease;
+    flex-shrink: 0;
+}
+
+.dark-mode .description {
+    color: var(--dark-text-secondary);
+}
+
+.light-mode .description {
+    color: var(--light-text-secondary);
+}
+
+/* Countdown */
+.countdown {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.countdown-item {
+    padding: 15px 12px;
+    border-radius: 15px;
+    min-width: 80px;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .countdown-item {
+    background: rgba(30, 30, 40, 0.8);
+    box-shadow: 0 8px 20px var(--dark-shadow);
+    border: 1px solid rgba(155, 92, 255, 0.15);
+}
+
+.light-mode .countdown-item {
+    background: linear-gradient(145deg, #ffffff, #f5f0ff);
+    box-shadow: 0 8px 20px var(--light-shadow);
+    border: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.countdown-item:hover {
+    transform: translateY(-5px);
+}
+
+.countdown-value {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    transition: color 0.5s ease;
+}
+
+.dark-mode .countdown-value {
+    color: var(--dark-accent-light);
+}
+
+.light-mode .countdown-value {
+    color: var(--light-accent);
+}
+
+.countdown-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.5s ease;
+}
+
+.dark-mode .countdown-label {
+    color: var(--gray);
+}
+
+.light-mode .countdown-label {
+    color: var(--light-text-secondary);
+}
+
+/* Image - SVG Maintenance */
+.image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    flex: 1;
+    min-height: 200px;
+    max-height: 650px;
+}
+
+.maintenance-svg {
+    width: 200px;
+    height: 200px;
+    transition: all 0.5s ease;
+}
+
+.maintenance-svg:hover {
+    transform: scale(1.05);
+}
+
+.dark-mode .maintenance-svg {
+    filter: drop-shadow(0 10px 20px rgba(155, 92, 255, 0.3));
+}
+
+.light-mode .maintenance-svg {
+    filter: drop-shadow(0 10px 20px rgba(124, 58, 237, 0.2));
+}
+
+/* Footer - diperkecil */
+.footer {
+    margin-top: 10px;
+    padding-top: 5px;
+    /* border-top: 1px solid; */
+    transition: border-color 0.5s ease;
+    flex-shrink: 0;
+}
+
+.dark-mode .footer {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.light-mode .footer {
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.copyright {
+    font-size: 0.8rem;
+    transition: color 0.5s ease;
+}
+
+.dark-mode .copyright {
+    color: var(--gray);
+}
+
+.light-mode .copyright {
+    color: var(--light-text-secondary);
+}
+
+/* Responsif untuk layar lebih kecil */
+@media (max-width: 1024px) {
+    body {
+        padding: 40px;
+    }
+    
+    .container {
+        width: calc(100% - 80px);
+        height: calc(100vh - 80px);
+        padding: 25px 30px;
+    }
+    
+    .countdown-item {
+        min-width: 70px;
+        padding: 12px 10px;
+    }
+    
+    .countdown-value {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    html, body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto; /* penting! */
+    }
+
+    body {
+        padding: 20px;
+        overflow: auto !important;
+        height: auto;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        height: auto;           /* jadi tidak 100vh lagi */
+        min-height: 90vh;
+        margin: 0 auto;
+        padding: 30px 20px;
+        border-radius: 20px;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Biarkan konten countdown & gambar tetap terlihat rapi */
+    .image-wrap {
+        flex: none;
+        margin: 20px 0;
+    }
+
+    .countdown {
+        margin: 20px 0;
+    }
+}
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 80px; /* agar copyright tidak tertutup navigation bar browser */
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        padding: 25px 20px;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+    }
+    
+    .description {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+    
+    .countdown {
+        gap: 8px;
+    }
+    
+    .countdown-item {
+        min-width: 60px;
+        padding: 8px 6px;
+    }
+    
+    .countdown-value {
+        font-size: 1.4rem;
+    }
+    
+    .maintenance-svg {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .social-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
+.container > * {
+    flex-shrink: 0;
+}
+
+.image-wrap dotlottie-wc {
+    max-width: 100%;
+    height: auto !important;
+}

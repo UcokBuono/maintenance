@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Mode</title>
+    <!-- <link rel="stylesheet" href="/assets/styles/style.css"> -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-mode">
+    <div class="theme-toggle">
+        <input type="checkbox" id="theme-switch" class="theme-checkbox">
+        <label for="theme-switch" class="theme-label">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+            <span class="theme-ball"></span>
+        </label>
+    </div>
+
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo-wrapper">
+                <img class="logo-img" src="assets/img/logo.png" alt="Logo Politeknik Siber Dan Sandi Negara">
+            </div>
+        </div>
+        <div class="logo">
+            <!-- <i class="fas fa-cube logo-icon"></i> -->
+            <span>Politeknik Siber Dan Sandi Negara</span>
+        </div>
+
+        <!-- <h1>Pemeliharaan Server</h1> -->
+        <p class="description">
+            Dengan hormat,
+            Kami informasikan kepada Civitas Akademika Politeknik Siber Dan Sandi Negara, bahwa akan dilakukan
+            <b>Pemeliharaan Server Tingkat Urgensi</b> Pemeliharaan layanan mulai tanggal <b> 03 Desember 2025 </b> Sampai tanggal <b> 10
+                Desember 2025</b>,
+            Demikian atas perhatiannya diucapkan Terima Kasih, mohon maaf atas ketidaknyamannya, Serta Dukungan
+            Civitas Akademika Semua.
+        </p>
+
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-value" id="days">00</div>
+                <div class="countdown-label">Hari</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="hours">00</div>
+                <div class="countdown-label">Jam</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="minutes">00</div>
+                <div class="countdown-label">Menit</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="seconds">00</div>
+                <div class="countdown-label">Detik</div>
+            </div>
+        </div>
+
+        <div class="image-wrap">
+            <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js" type="module"></script>
+
+            <dotlottie-wc src="https://lottie.host/aea0e4e3-04a4-498b-acb7-e49ff1ce916d/Qg6nDDdTKq.lottie"
+                style="width: 780px;height: 780px" autoplay loop></dotlottie-wc>
+        </div>
+
+        <div class="footer">
+
+            <p class="copyright">
+                &copy; <span id="current-year"></span> <b>Unit Teknologi dan Informasi - Poltek SSN</b>. All rights reserved.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
